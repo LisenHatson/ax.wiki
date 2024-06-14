@@ -1,13 +1,14 @@
 # My Artix Linux Installation Guide
 
 *This is my own guide to setting up Artix Linux by my own preferences*
+*(to guide myself)*
+
 
 I'll be using:
 - runit
-- btrfs with only root and home subvolume
+- btrfs with root and home subvolume (optionally snapshot subvolumes for each subvolume)
 - snapper
-- grub
-- my own fork of [LARBS](https://github.com/LisenHatson/LARBS)
+- grub (probably with grub-btrfs)
 
 I'm not going to give you full guide from choosing the ISO, because you could just check the actual wiki.
 
@@ -40,9 +41,15 @@ cd /mnt
 ```
 > creating subvolumes 
 ```sh
-btrfs su cr @
+btrfs su cr @root
 btrfs su cr @home
 ```
+>optional subvolumes
+```sh
+btrfs su cr @rootsnaps
+btrfs su cr @homesnaps
+```
+
 > unmount the btrfs partition
 ```sh
 cd
