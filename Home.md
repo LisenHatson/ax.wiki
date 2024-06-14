@@ -61,6 +61,8 @@ mount -o ssd,noatime,autodefrag,compress=lzo,subvol=@ /dev/sd*2 /mnt
 mkdir -p /mnt/home
 mount -o compress=zstd,ssd,discard=async,space_cache=v2,subvol=@home /dev/sd*2 /mnt/home
 ```
+> mount the optional partitions by your way
+
 > mount the efi boot partition
 ```sh
 mkdir -p /mnt/boot
